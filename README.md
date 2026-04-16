@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ducklene – AI-Powered Web3 Intelligence
 
-## Getting Started
+Ducklene is a production-ready Web3 chatbot designed to simplify blockchain analysis. By combining Large Language Models (LLMs) with real-time blockchain data retrieval, Ducklene converts complex on-chain information into clear, human-readable insights.
 
-First, run the development server:
+## 🚀 Features
 
+- **Wallet Analysis**: Get instant breakdowns of token holdings, ETH balances, and transaction history.
+- **Smart Contract Explanation**: Understand any smart contract's purpose, functions, and permissions in plain English.
+- **Scam Detection**: Identify potential risks, honeypots, and rugpull indicators.
+- **Crypto Research**: Generate comprehensive summaries of projects and ecosystems.
+- **Portfolio Insights**: Get high-level analysis of asset concentration and ecosystem exposure.
+
+## 🏗️ Architecture
+
+Ducklene follows a modular architecture:
+
+1.  **Frontend (Next.js 14)**: A modern, responsive chat interface built with TailwindCSS, Framer Motion, and Radix UI.
+2.  **Backend (Node.js/Express)**: A robust TypeScript API that coordinates between blockchain providers, AI services, and the database.
+3.  **AI Layer (OpenAI)**: Uses specialized prompts and context logic to interpret raw blockchain data.
+4.  **Data Layer (Prisma/PostgreSQL)**: Stores user interaction history and analysis logs.
+5.  **Smart Contract (Solidity)**: An on-chain registry for storing analysis hashes to ensure data integrity.
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js, TypeScript, Tailwind CSS, Framer Motion, Lucide.
+- **Backend**: Express, TypeScript, Prisma, Ethers.js, OpenAI SDK.
+- **Database**: PostgreSQL.
+- **Blockchain**: Solidity, Ethers.js.
+
+## 🚦 Getting Started
+
+### 1. Prerequisites
+- Node.js (v18+)
+- PostgreSQL database
+- OpenAI API Key
+
+### 2. Backend Setup
 ```bash
+cd backend
+npm install
+# Copy .env.example to .env and fill in your keys
+npx prisma generate
+npx prisma db push # To sync schema with your DB
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📖 API Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### POST `/api/chat`
+- **Body**: `{ "message": "string", "userId": "optional_uuid" }`
+- **Returns**: AI generated response to the query.
 
-## Learn More
+### POST `/api/analyze-wallet`
+- **Body**: `{ "address": "0x..." }`
+- **Returns**: Balance, transaction count, and AI behavioral analysis.
 
-To learn more about Next.js, take a look at the following resources:
+### POST `/api/explain-contract`
+- **Body**: `{ "address": "0x..." }`
+- **Returns**: Purpose, function breakdown, and risk assessment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### POST `/api/research-project`
+- **Body**: `{ "projectName": "name" }`
+- **Returns**: Comprehensive project summary.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛡️ Security
+Ducklene uses input validation for all wallet addresses and contract interactions. Note that AI-generated responses are for informational purposes and do not constitute financial advice.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Built with ❤️ by the Ducklene Team.

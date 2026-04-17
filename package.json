@@ -1,0 +1,21 @@
+{
+  "name": "ducklene",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ducklene Monorepo",
+  "scripts": {
+    "frontend:install": "cd frontend && npm install",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:start": "cd frontend && npm run start",
+    "frontend:dev": "cd frontend && npm run dev",
+    "backend:install": "cd backend && npm install",
+    "backend:build": "cd backend && npm run build",
+    "backend:start": "cd backend && npm run start",
+    "backend:dev": "cd backend && npm run dev",
+    "install-all": "npm run frontend:install && npm run backend:install",
+    "build-all": "npm run frontend:build && npm run backend:build",
+    "dev": "cd frontend && npm install && npm run dev",
+    "start": "cd frontend && npm run start",
+    "build": "cd frontend && npm install && npm run build"
+  }
+}

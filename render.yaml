@@ -1,0 +1,37 @@
+services:
+  # Frontend Service
+  - type: web
+    name: ducklene-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: NEXT_PUBLIC_API_URL
+        value: https://ducklene-backend.onrender.com # Adjust this as needed
+
+  # Backend Service
+  - type: web
+    name: ducklene-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ducklene-db
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+
+# Database (optional, if you want Render to manage one)
+databases:
+  - name: ducklene-db
+    plan: free
